@@ -55,9 +55,29 @@ const Services = () => (
 
     <section className="px-4 sm:px-6 lg:px-8 pb-20">
       <div className="mx-auto max-w-4xl">
+        <div className="premium-card p-10 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">AI Act training for your team</h2>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-4">
+            Article 4 of the AI Act asks every organisation that uses AI to take measures to support its staff's AI
+            literacy. That includes teams who only use ChatGPT or Copilot. I design short, practical courses that do
+            this, built on your own tools and with a completion record you can show as evidence.
+          </p>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Try a sample: the 20-minute course{" "}
+            <a href={`${PERSONAL_SITE_URL}/portfolio.html#demo1`} className="text-primary underline underline-offset-4 hover:text-accent">
+              AI Literacy at Work
+            </a>
+            . I also design training for engineering teams on Article 50 and Articles 12–14. Details and the rest of
+            my course work are on{" "}
+            <a href={`${PERSONAL_SITE_URL}/services.html`} className="text-primary underline underline-offset-4 hover:text-accent">
+              my personal site
+            </a>
+            .
+          </p>
+        </div>
         <div className="premium-card p-10 text-center">
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Looking for AI curriculum development, training programmes or technical writing? I offer those
+            Looking for general AI curriculum development or technical writing? I offer those
             personally. You'll find them on{" "}
             <a href={`${PERSONAL_SITE_URL}/services.html`} className="text-primary underline underline-offset-4 hover:text-accent">
               my personal site
