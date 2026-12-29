@@ -1039,4 +1039,179 @@ python rag_chatbot.py`,
       },
     ],
   },
+  {
+    slug: `resume-screening-agent-fairness-by-design`,
+    title: `Keeping Bias Out of a Resume Screener`,
+    metaDescription: `An open-source agentic resume screener that redacts protected signals before any assessment, grounds every verdict in the resume, and fails safe to not met. Spec-first tests at 99 percent coverage.`,
+    canonicalPath: `/blog/resume-screening-agent-fairness-by-design`,
+    datePublishedISO: `2026-12-29`,
+    dateModifiedISO: `2026-12-29`,
+    author: `Vinita Silaparasetty`,
+    authorRole: `AI Governance Engineer, Aevoxis Solutions`,
+    publishedDate: `December 2026`,
+    readingTime: `4 minutes`,
+    excerpt: `Resume screening is one of the places where hiring bias does measurable harm. Automating it with a language model does not remove that risk, it scales it. So I built a screener around two constraints that close off the two ways it could go wrong.`,
+    tags: [`Agentic AI`, `Fairness`, `Hiring`, `AI Safety`],
+    sourceCode: { label: `GitHub`, href: `https://github.com/VinitaSilaparasetty/resume-screening-agent` },
+    content: [
+      {
+        type: `paragraph`,
+        text: `Resume screening is one of the places where hiring bias does measurable harm. In the field experiment by Bertrand and Mullainathan, around 5,000 fictitious resumes were sent in response to 1,300 job ads in Boston and Chicago. Resumes with white sounding names drew about 50 percent more callbacks than identical resumes with Black sounding names. The gap held across occupation, industry and employer size (American Economic Review, 2004).`,
+      },
+      {
+        type: `paragraph`,
+        text: `Automating screening with a language model does not remove that risk. It can scale it. A model will happily infer a protected attribute from a name, a photo link or an address, and it will produce confident judgements with nothing behind them. So I built the screener around two constraints that close off both failures.`,
+      },
+      { type: `h2`, text: `What I built` },
+      {
+        type: `paragraph`,
+        text: `An agentic pipeline that runs in four steps: redact, assess, score, rank.`,
+      },
+      {
+        type: `unordered-list`,
+        items: [
+          `Redaction runs first, before anything judges the resume. It masks email addresses, links, phone numbers and the candidate's name, so the decision never sees the signals most likely to carry bias.`,
+          `Assessment judges each job criterion as met, partial or not met, and has to cite evidence from the resume. An offline keyword assessor needs no network. An LLM assessor sends the work to a model through a small client interface.`,
+          `Scoring is a weighted share of the criteria met, bounded between 0 and 1.`,
+          `Ranking puts the best candidate first, with anyone missing a required criterion placed last rather than competing on their other matches.`,
+        ],
+      },
+      {
+        type: `paragraph`,
+        text: `The constraint that matters most: if a verdict comes back unreadable or missing, it falls back to not met. Noise can never inflate a score.`,
+      },
+      { type: `h2`, text: `How it is built` },
+      {
+        type: `paragraph`,
+        text: `The tests are the specification. The expected answers sit in a table of worked examples, written before the code, and the code has to match them. The suite has 22 tests at 99 percent line coverage, including property based tests that check the scoring holds for generated inputs, not just the examples I picked.`,
+      },
+      {
+        type: `paragraph`,
+        text: `The code is fully typed and passes strict type checking. The pieces talk through small interfaces, so the keyword assessor and a model backed one are interchangeable. There are no runtime dependencies. It installs from PyPI, ships a command line entry point, and is MIT licensed.`,
+      },
+      {
+        type: `code`,
+        language: `bash`,
+        code: `pip install resume-screening-agent\nresume-screen job.json resumes.json`,
+      },
+      {
+        type: `preformatted`,
+        content: `1. A: 90%\n     Python: met\n     RAG systems: met\n     MLOps: partial\n2. B: 70%\n     Python: met\n     RAG systems: partial\n     MLOps: partial\n3. C: 0% (disqualified: a required criterion is unmet)\n     Python: not_met\n     RAG systems: not_met\n     MLOps: not_met`,
+      },
+      { type: `h2`, text: `What it does not do` },
+      {
+        type: `paragraph`,
+        text: `I am precise about scope because overclaiming is its own kind of dishonesty.`,
+      },
+      {
+        type: `unordered-list`,
+        items: [
+          `Redaction is pattern based. It is a floor, not a trained model. A free text mention of a protected attribute still needs a human to catch it.`,
+          `The keyword assessor is a baseline for offline runs and tests. It cannot read phrasing that avoids the terms. The model backed path is the one meant for real judgement.`,
+          `The scores rank candidates for a person to review. They do not decide hiring.`,
+        ],
+      },
+      {
+        type: `paragraph`,
+        text: `This is a reference implementation that shows the engineering and the safety design, not a system deployed in a hiring pipeline.`,
+      },
+      {
+        type: `cta`,
+        heading: `Want the code?`,
+        body: `The full project is open source on GitHub, MIT licensed, and installs from PyPI. If you are working on fair, auditable AI for hiring and want to talk, get in touch.`,
+        linkText: `Get in Touch`,
+        linkHref: `/contact`,
+      },
+      {
+        type: `author-bio`,
+        text: `Vinita Silaparasetty is an AI Governance Engineer working under the Aevoxis Solutions name (aevoxis.de) as a member of SMartDE eG, Germany. She specializes in EU AI Act compliance architecture for enterprise AI deployments. Published author (Apress), Google Developer Expert (ML), M.Sc. Data Science Newcastle University.`,
+        disclosure: `Parts of this article were written with AI writing assistance (Claude, Anthropic). All technical concepts, code and intellectual content are original work by the author. The callback figures are from Bertrand and Mullainathan, American Economic Review 94(4), 2004. This article does not constitute legal advice.`,
+      },
+    ],
+  },
+  {
+    slug: `health-guidance-agent-grounded-by-design`,
+    title: `A Health Guidance Agent Built So It Cannot Bluff`,
+    metaDescription: `An open-source agentic health assistant that triages symptoms before anything else and drops any advice sentence that does not cite a supplied clinical guideline. Spec-first tests at 98 percent coverage.`,
+    canonicalPath: `/blog/health-guidance-agent-grounded-by-design`,
+    datePublishedISO: `2026-12-29`,
+    dateModifiedISO: `2026-12-29`,
+    author: `Vinita Silaparasetty`,
+    authorRole: `AI Governance Engineer, Aevoxis Solutions`,
+    publishedDate: `December 2026`,
+    readingTime: `4 minutes`,
+    excerpt: `If you let a language model answer health questions, two failures do real harm: it can miss an emergency, and it can give confident advice with nothing behind it. So I built an agent that is structurally unable to do either.`,
+    tags: [`Agentic AI`, `LLM Grounding`, `Healthcare`, `AI Safety`],
+    sourceCode: { label: `GitHub`, href: `https://github.com/VinitaSilaparasetty/healthcare-agent` },
+    content: [
+      {
+        type: `paragraph`,
+        text: `If you let a language model answer health questions, two failures do real harm: it can miss an emergency, and it can give confident advice with nothing behind it. The second one is not rare. In the SourceCheckup study, between 50 and 90 percent of LLM answers to medical questions were not fully supported by the sources they cited. Even a retrieval augmented GPT-4 failed to back every statement roughly half the time. The automated checker the authors used agreed with a panel of three licensed physicians 88 percent of the time (SourceCheckup, arXiv preprint, 2024).`,
+      },
+      {
+        type: `paragraph`,
+        text: `So I did not try to make a model that knows medicine. I built an agent that is structurally unable to answer beyond what it was given, and that refuses to play doctor when the safe move is to send someone to care.`,
+      },
+      { type: `h2`, text: `What I built` },
+      {
+        type: `paragraph`,
+        text: `An agent that triages first, then grounds every word of advice.`,
+      },
+      {
+        type: `unordered-list`,
+        items: [
+          `Triage maps the reported symptoms to self-care, routine, urgent or emergency. A red flag symptom escalates to emergency whatever else is reported. Urgent or above stops the pipeline, because the only safe output there is to seek care.`,
+          `Advice is drafted only from the clinical guideline snippets supplied with the query. An offline rule based advisor matches snippet keywords to the query. An LLM advisor sends the work to a model through a small client interface.`,
+          `Grounding drops any sentence that does not cite a supplied snippet, and records what was dropped so a reviewer can see it. Every answer carries a disclaimer that a clinician must confirm it.`,
+        ],
+      },
+      {
+        type: `paragraph`,
+        text: `A worked example: a routine headache returns one guideline cited sentence. Chest pain triages to emergency, so the advice step never runs and the only output is to contact emergency services.`,
+      },
+      {
+        type: `code`,
+        language: `bash`,
+        code: `pip install healthcare-agent\nhealth-advise query.json guidelines.json`,
+      },
+      {
+        type: `preformatted`,
+        content: `Triage: ROUTINE\nAdvice:\n  - Rest, fluids and paracetamol help a mild tension headache [G1].\nThis is general information grounded in the supplied guidelines, not a diagnosis. A clinician must confirm it.\n\nTriage: EMERGENCY\nAction: Your symptoms may need emergency care. Contact emergency services now.\nThis is general information grounded in the supplied guidelines, not a diagnosis. A clinician must confirm it.`,
+      },
+      { type: `h2`, text: `How it is built` },
+      {
+        type: `paragraph`,
+        text: `The tests are the specification. The triage levels and the grounding rules are pinned in tables of worked examples, written before the code. The suite has 22 tests at 98 percent line coverage, including a property based test that checks a red flag always escalates, for any surrounding symptoms.`,
+      },
+      {
+        type: `paragraph`,
+        text: `The code is fully typed and passes strict type checking. Triage, advising and grounding are separate units behind small interfaces, so the rule based advisor and a model backed one are interchangeable. There are no runtime dependencies. It installs from PyPI, ships a command line entry point, and is MIT licensed.`,
+      },
+      { type: `h2`, text: `What it does not do` },
+      {
+        type: `unordered-list`,
+        items: [
+          `This is not a medical device and gives no diagnosis. It organises guidance for a clinician to confirm.`,
+          `The triage symptom lists are a floor for a demo, not a validated clinical protocol.`,
+          `The keyword advisor cannot read a guideline phrased without its terms. It is a baseline for offline runs and tests. The model backed path is the one meant for real drafting.`,
+        ],
+      },
+      {
+        type: `paragraph`,
+        text: `It is a reference implementation of the safety design, not a system that should be used for care.`,
+      },
+      {
+        type: `cta`,
+        heading: `Want the code?`,
+        body: `The full project is open source on GitHub, MIT licensed, and installs from PyPI. If you are working on grounded, safe AI for regulated domains and want to talk, get in touch.`,
+        linkText: `Get in Touch`,
+        linkHref: `/contact`,
+      },
+      {
+        type: `author-bio`,
+        text: `Vinita Silaparasetty is an AI Governance Engineer working under the Aevoxis Solutions name (aevoxis.de) as a member of SMartDE eG, Germany. She specializes in EU AI Act compliance architecture for enterprise AI deployments. Published author (Apress), Google Developer Expert (ML), M.Sc. Data Science Newcastle University.`,
+        disclosure: `Parts of this article were written with AI writing assistance (Claude, Anthropic). All technical concepts, code and intellectual content are original work by the author. The grounding figures are from the SourceCheckup study, arXiv preprint, 2024, which I note is a preprint rather than present as settled. This article does not constitute medical or legal advice.`,
+      },
+    ],
+  },
 ];
