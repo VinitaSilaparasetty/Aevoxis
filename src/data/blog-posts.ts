@@ -65,6 +65,10 @@ export const blogPosts: BlogPost[] = [
         text: `Update, November 2026: When this article was written, the high-risk rules were due to apply on August 2, 2026. The Digital Omnibus on AI (Regulation (EU) 2026/1744, in force since 27 July 2026) moved them. Articles 12, 13 and 14 now apply from 2 December 2027 for Annex III high-risk systems. For high-risk AI in products covered by Annex I, they apply from 2 August 2028. The architecture described below is unchanged.`,
       },
       {
+        type: `paragraph`,
+        text: `Update, December 2026: I have since measured this drift metric on real public commits (see eval/RESULTS.md in the repository). At the 0.0075 threshold used here it fires on almost every real code change, because it compares the tokens in a code diff against the words in a prose specification. Read the threshold here as an illustrative setting for the architecture, not a calibrated detector. The gate, the justification check and the audit trail are unchanged.`,
+      },
+      {
         type: `h2`,
         text: `What Is Spec-Drift and Why Does It Matter for EU AI Act Compliance?`,
       },
@@ -698,6 +702,10 @@ Retrieval → Generation → Response`,
       {
         type: `paragraph`,
         text: `A change that introduces new architectural concepts not covered by the approved spec scores higher. A refactor that only uses terms already in the spec scores lower.`,
+      },
+      {
+        type: `paragraph`,
+        text: `Update, December 2026: The high-drift and low-drift lists below describe the intent, not measured behavior. Running the metric on real public commits (eval/RESULTS.md in the repository) showed that at the 0.0075 threshold it fires on essentially every real change, the low-drift examples included, and that padding the spec with a diff's own words can silence the gate. Treat this as a working wiring example, and the token-vocabulary score as an uncalibrated signal that still needs work, not a reliable classifier.`,
       },
       {
         type: `h3`,
